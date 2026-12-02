@@ -1,0 +1,95 @@
+/*
+ * Report AI Service 기본 스타일시트
+ * - 외부 UI 라이브러리 없이 순수 CSS만으로 AI 질의 화면과 보고서 CRUD 레이아웃 구성
+ * - 상태 속성(data-state, aria-pressed, disabled, hidden)과 연동해 접근성과 시각적 피드백 제공
+ */
+
+/* 전역 박스 모델 및 기본 타이포그래피·배경 설정 */
+- { box-sizing: border-box; }
+body { margin: 0; background: #f3f6fa; color: #1c2b40;
+       font: 16px/1.6 "Malgun Gothic", system-ui, sans-serif; }
+main { max-width: 760px; margin: 24px auto; padding: 20px;
+       background: white; border: 1px solid #d7e0eb; border-radius: 10px; }
+h1 { font-size: 26px; margin: 0; }
+h2 { font-size: 17px; margin: 18px 0 8px; }
+/* 긴 Request ID나 URL이 컨테이너 너비를 넘지 않도록 줄바꿈 허용 */
+.hint { color: #52657a; font-size: 13px; overflow-wrap: anywhere; }
+
+/* 폼 입력 요소 및 접근성 포커스 스타일 */
+label { display: block; font-weight: bold; margin: 12px 0 5px; }
+select, textarea, button { font: inherit; }
+select, textarea { width: 100%; padding: 10px; border: 1px solid #9aadc2;
+                   border-radius: 5px; color: inherit; background: white; }
+textarea { resize: vertical; }
+button { margin-top: 10px; padding: 8px 20px; background: #244b78;
+         color: white; border: 0; border-radius: 5px; cursor: pointer; }
+/* 비동기 요청 중 버튼 잠금(disabled) 상태를 시각적으로 즉시 전달해 중복 클릭 방지 */
+button:disabled { opacity: .55; cursor: wait; }
+:focus-visible { outline: 3px solid #a45329; outline-offset: 2px; }
+
+/* AI 질의 상태 배너 — 색각 이상자도 구분 가능하도록 텍스트 안내와 함께 data-state별 색상 분기 */
+#notice { padding: 10px; background: #edf3f9; border-radius: 5px; }
+#notice[data-state="completed"] { background: #e7f3ee; color: #195d4e; }
+#notice[data-state="insufficient_evidence"], #notice[data-state="incomplete"] {
+  background: #fff3dd; color: #714712;
+}
+#notice[data-state="error"] { background: #fff0f1; color: #922d35; }
+#result { border-top: 1px solid #d7e0eb; }
+
+/* textContent로 삽입된 모델 답변·본문의 줄바꿈을 보존하되 HTML 해석 없이 안전하게 출력 */
+.multiline { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* 좁은 화면에서 넓은 SQL 결과 테이블이 전체 레이아웃을 깨지 않도록 가로 스크롤 격리 */
+.table-wrap { overflow-x: auto; margin: 8px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 7px; text-align: left; border: 1px solid #d7e0eb;
+         vertical-align: top; overflow-wrap: anywhere; }
+th { background: #edf3f9; }
+.tool-result { border: 1px solid #d7e0eb; padding: 10px; margin: 8px 0; border-radius: 5px; }
+.tool-result h3 { font-size: 15px; margin: 0 0 5px; overflow-wrap: anywhere; }
+@media (max-width: 600px) { main { margin: 8px; padding: 12px; } }
+
+/* hidden 속성이 flex/grid display 선언에 의해 무시되지 않도록 강제 숨김 보장 */
+[hidden] { display:none !important; }
+/* 보고서 관리 테이블과 2열 폼 수용을 위해 메인 컨테이너 최대 너비 확장 */
+main { max-width:1150px; }
+header { border-bottom:1px solid #d7e0eb; padding-bottom:8px; }
+header .hint { margin:4px 0; }
+.mode { color:#244b78;font-size:13px;margin:6px 0;font-weight:bold; }
+
+/* 탭 전환 및 보조·위험 액션 버튼 시각적 위계 분리 */
+.tabs { display:flex; gap:8px; margin:10px 0 16px; flex-wrap:wrap; }
+.tabs button[aria-pressed=false], button.secondary { color:#244b78;background:#eaf1f8;border:1px solid #b9c9da; }
+button.danger { background:#982f38; }
+button { margin-top:0; padding:8px 13px; }
+input { width:100%; font:inherit; padding:9px; border:1px solid #9aadc2; border-radius:5px; }
+
+/* 검색 필터 바, 카테고리별 3열 요약 카드 및 상세·에디터 섹션 레이아웃 */
+.bar { display:flex; gap:10px; flex-wrap:wrap; align-items:end; margin:9px 0; }
+.bar h2 { margin:0; flex:1; }
+.bar label { margin:0; }
+.bar .grow { flex:1; min-width:170px; }
+.summary { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px; }
+.summary article { border:1px solid #d7e0eb;border-radius:7px;background:#f8fafc;padding:9px 12px;font-size:14px; }
+.summary strong { display:block;font-size:19px; }
+.notice { padding:10px;background:#edf3f9;border-radius:5px;white-space:pre-wrap; }
+.notice[data-state=error] { color:#922d35;background:#fff0f1; }
+.section { border:1px solid #d7e0eb;padding:14px;border-radius:8px;margin-top:17px; }
+.section h2 { margin-top:0;overflow-wrap:anywhere; }
+.section h3 { font-size:15px;margin:12px 0 5px; }
+.section p { margin:6px 0; }
+.columns { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+.pager { justify-content:center;align-items:center;font-size:14px; }
+#report-rows button { padding:4px 10px;font-size:13px; }
+footer { border-top:1px solid #d7e0eb;margin-top:22px;padding-top:10px; }
+
+/* 태블릿·모바일 뷰포트에서 요약 카드와 다단 폼의 열 개수를 단계적으로 축소 */
+@media(max-width:650px) { .summary,.columns {grid-template-columns:1fr 1fr;} .bar>* {min-width:0;} main {margin:8px;padding:13px;} }
+@media(max-width:400px) { .summary,.columns {grid-template-columns:1fr;} }
+
+/*
+ * 설계 평가:
+ * - data-state, aria-pressed, disabled, hidden 등 HTML 표준·접근성 속성에 스타일을 직접 결합해
+ *   JS에서 별도 스타일 클래스 토글 없이 일관된 UI 상태 표현 가능
+ * - overflow-wrap: anywhere 및 .table-wrap 가로 스크롤 격리, 단계적 미디어 쿼리로
+ *   긴 모델 출력이나 모바일 환경에서도 레이아웃 붕괴를 안정적으로 방지
+ */
